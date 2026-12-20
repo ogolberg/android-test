@@ -181,12 +181,20 @@ public final class MotionEventSubject extends Subject {
     return check("getRawY()").that(actual.getRawY());
   }
 
+  /**
+   * Returns a subject for the value of {@link MotionEvent#getSize()}, the size of the first
+   * pointer.
+   */
   public FloatSubject size() {
     return check("getSize()").that(actual.getSize());
   }
 
+  /**
+   * Returns a subject for the value of {@link MotionEvent#getSize(int)}, the size of the pointer at
+   * the given index.
+   */
   public FloatSubject size(int pointerIndex) {
-    return check("getSize(%s)", pointerIndex).that(actual.getSize());
+    return check("getSize(%s)", pointerIndex).that(actual.getSize(pointerIndex));
   }
 
   public FloatSubject toolMajor() {
